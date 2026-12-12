@@ -1,0 +1,49 @@
+# AGENTS.md — Man 语言 UI 库（man-ui）
+
+> 你在这个目录里只写 **Man 语言 UI 库源码**：`C:\Users\20823\Desktop\Man语言ui库`（仓库名 `man-ui`，实现 U1/U2）。
+> 设计依据：`C:\Users\20823\Desktop\Man语言设计文档\`（语言/标准库契约）+ `C:\Users\20823\Desktop\系统设计路径.md`（U 轨道与边界）+ 本仓库自己的设计文档（后续建立）。
+> **UI 库已从系统仓库 `Pure系统开发\ui\` 独立出来**：本目录是第四产品仓库；系统/编辑器只依赖发布物，**不得把本仓库源码复制/链接进任何产品**。
+
+## 🌐 GitHub 同步（开发期强制，2026-12-12）
+
+- **仓库**：`https://github.com/H-ATK/Man-ui.git`（SHA-256 对象格式；不要用 SHA-1 重新 init）。
+- 改完源码后运行：`pwsh scripts/github-sync.ps1 -Message "..."`；只推 `main`。
+- 只提交源码 + `dist` 打包产物（zip/exe/msi/deb/rpm/tar.zst）；不提交 `target/`、`build/`、`node_modules/`、日志、临时文件、密钥、IDE 配置。
+- **不打 tag、不发布 Release、不 bump 版本号**（开发期）。
+- 推送失败（认证/网络）→ 停下报告；不 force push、不改 remote、不重新 init。
+
+## 硬规则
+
+1. **最终实现语言是 Man。** Rust 只允许放 `prototype/` 或平台薄绑定（host backend 的 OS 调用），且必须在交付说明列出、在 U2/E5 前替换或明确为可替换 shim；**不得把 Rust 当最终 UI 核心**。
+2. **源码边界**：只改本目录。不要写 `Man语言开发/`、`Man编辑器开发/`、`Pure系统开发/`、`Man编辑器设计文档/`、`Man语言设计文档/`。
+3. **跨平台**：Windows x86_64/arm64、Linux x86_64/aarch64（macOS 不做）；平台差异集中在 `backend/`（host backend），控件/布局/主题跨平台一致。
+4. **UI 库不绑定编译器**：不 import 编译器 crate、不读 AST；需要语言智能时由调用方（编辑器）通过 LSP/CLI 提供。
+5. **只依赖发布物**：依赖 `lanc` 工具链与 Man 标准库（版本 pin）；系统/编辑器通过 `man-ui` 发布包（semver）使用本库。
+6. **不复制源码**：不用 submodule/junction/`../` 路径依赖另一个产品。
+7. **缺能力就停**：Man 缺 String/Vec/Result/?/dyn/闭包等（L8/L9）时，登记到语言路径（`Man语言设计文档/19` 章 OQ），不要换语言绕过。
+
+## 职责范围（U1/U2）
+
+- 控件、布局、主题、文本渲染、输入/键盘/IME、剪贴板、拖放、DPI 缩放、字体回退、无障碍语义注入点。
+- host backend：窗口/输入/渲染/DPI/fontconfig 等 OS 集成；Windows 与 Linux 两套实现。
+- 不负责：编辑器功能（项目/索引/LSP 客户端）、系统合成器（U0/U3/U4）、构建工具链。
+- 对外接口：稳定 `man-ui` 包 API + 平台 backend 抽象；semver 版本化，破坏性变更需主版本。
+
+## 开工前
+
+```powershell
+Get-Location
+# 必须是 C:\Users\20823\Desktop\Man语言ui库
+```
+
+- 读 `Man语言设计文档\README.md` 与 13 章（运行时/标准库）、17 章（U1/U2 时序）；
+- 读 `系统设计路径.md` §0.2 四产品边界、§9.1 U 轨道；
+- 确认 `lanc` 版本；确认依赖的 Man 标准库版本。
+
+## 交付说明
+
+- 哪些文件是 Man；
+- 哪些是 `prototype/` / platform shim 例外；
+- 依赖的 `lanc` 版本；
+- 系统/编辑器如何消费（发布包 semver）；
+- U1/U2 验收证据（跨平台、输入法/DPI、控件截图）。
