@@ -21,5 +21,6 @@ Man 语言的独立 UI 核心库（U1/U2）。
 - 仓库只有 `AGENTS.md` / `README.md` / 环境脚本；
 - U1/U2 源码尚未开始；
 - U0（契约/骨架/测试 harness）是下一步；
+- U0 契约草案：`docs/backend-contract.md`（帧生命周期、伤害区、IME/字体、backend trait）。
 - U1 要等语言 L8 的 `String`/`Vec`/`Result`/`?`/切片可用；
 - U3/U4 由系统侧实现，不在本仓库。
