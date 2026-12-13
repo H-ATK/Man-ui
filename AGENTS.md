@@ -1,4 +1,4 @@
-# AGENTS.md — Man 语言 UI 库（man-ui）
+﻿# AGENTS.md — Man 语言 UI 库（man-ui）
 
 > 你在这个目录里只写 **Man 语言 UI 库源码**：`C:\Users\20823\Desktop\Man语言ui库`（仓库名 `man-ui`，实现 U1/U2）。
 > 设计依据：`C:\Users\20823\Desktop\Man语言设计文档\`（语言/标准库契约）+ `C:\Users\20823\Desktop\Pure系统设计文档\系统设计路径.md`（U 轨道与边界）+ 本仓库自己的设计文档（后续建立）。
@@ -6,7 +6,7 @@
 >
 > **开工第一件事**：读 `C:\Users\20823\Desktop\Man语言ui库-开发规划清单.md`（U0–U5、MVP 控件、测试/性能/发布/协作流程）；按清单顺序做，不跳步。
 >
-> **顺序**：U0 契约/仓库骨架/headless 测试 harness 可立即开始；U1 代码要等语言 L8 的 `String`/`Vec`/`Result`/`?`/切片可用；U2 再进控件/文本/host backend。
+> **顺序（D72 严格串行）**：语言 Gate-L（1.0+L8+L9+L9.5）通过后才开 U0；U1 用 Gate-L 内的 `String`/`Vec`/`Result`/`?`/切片；U2 再进控件/文本/host backend。语言未过 Gate-L 前只读文档、不写代码。
 
 ## 🌐 GitHub 同步（开发期强制，2026-12-12）
 
