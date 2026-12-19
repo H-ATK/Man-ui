@@ -1,5 +1,7 @@
 # Man-ui-application
 
+> **Gate-E 顺序（2026-12-19 审查）**：U0→U1→U2（含编辑器 E0 P0 MU-REQ）→E0；完整 U5 无障碍依赖 U3（Gate-S 后），与 Gate-E E5 冲突——建议 Gate-E 只验 U2 最小 a11y、完整 U5 后置（待用户确认；见 06 §4.3）；驱动/嵌入式/Pure 不属本仓；Gate-E 前不写实现。
+
 > **📢 2026-12-19 规划清单已入项目仓**：本仓规划在 `docs\Man应用ui库-开发规划清单.md`；编辑器 UI 需求在 `docs\editor-ui-requirements.md`；旧 Desktop 根路径、`workspace/design/ui` 镜像已失效。完整迁移表见 `Man语言开发\AGENTS.md` 顶部公告。
 
 Man 语言的独立**应用 + 编辑器 UI 库**（U1/U2；原名 `Man-ui` / 原本地目录 `Man语言ui库`；现本地目录 `Man应用ui库`）。

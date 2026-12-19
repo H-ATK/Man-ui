@@ -1,5 +1,7 @@
 # AGENTS.md — Man-ui-application（应用 + 编辑器 UI 库）
 
+> **Gate-E 顺序（2026-12-19 审查）**：U0→U1→U2（含编辑器 E0 P0 MU-REQ）→E0；完整 U5 无障碍依赖 U3（Gate-S 后），与 Gate-E E5 冲突——建议 Gate-E 只验 U2 最小 a11y、完整 U5 后置（待用户确认；见 06 §4.3）；驱动/嵌入式/Pure 不属本仓；Gate-E 前不写实现。
+
 > **📢 2026-12-19 规划清单已入项目仓**：本仓规划在 `docs\Man应用ui库-开发规划清单.md`；编辑器 UI 需求在 `docs\editor-ui-requirements.md`；旧 Desktop 根路径、`workspace/design/ui` 镜像已失效。完整迁移表见 `Man语言开发\AGENTS.md` 顶部公告。
 
 > 你在这个目录里只写 **Man 语言应用 + 编辑器 UI 库源码**：`C:\Users\20823\Desktop\Man应用ui库`（GitHub `H-ATK/Man-ui-application`，实现 U1/U2；应用/编辑器用）。**编辑器 UI 库已合并入本仓（2026-12-19，ED-52）**：编辑器 UI 需求/专用控件见 `docs/editor-ui-requirements.md`；编辑器仓库只保留编辑器产品/工作台集成，不写 UI 库、不另立编辑器 UI 仓。**系统 UI 库另仓：`H-ATK/Man-ui-pure-system`；嵌入式 UI 库另仓：`H-ATK/Man-ui-embedded`（本地 `embedded系统ui库`）——均不在本仓库**。本仓库=应用+编辑器 UI。

@@ -5,7 +5,7 @@
 > 适用仓库：`C:\Users\20823\Desktop\Man应用ui库`（GitHub `H-ATK/Man-ui-application`；应用 + 编辑器 UI 库）  
 > 适用对象：应用+编辑器 UI 库 AI、语言 AI（在开发 UI 库所需语言能力时）、编辑器 AI（消费/集成）、应用 AI；系统 UI 归 `Man-ui-pure-system` 仓库；嵌入式 UI 归 `Man-ui-embedded`  
 >
-> **2026-12-19 编辑器 UI 合并（ED-52，用户决定）**：**编辑器 UI 库并入本仓库（应用 + 编辑器 UI 库）**；编辑器 UI 需求与专用控件见 `Man应用ui库\docs\editor-ui-requirements.md`（原编辑器 06 §3.5/§3.8；单一来源）；编辑器仓库只保留编辑器产品/工作台集成，不写 UI 库、不另立编辑器 UI 仓；三 UI 仓不变（app/system/embedded）；本地目录已改名为 `Man应用ui库`（原 `Man语言ui库``；本清单/仓库为 UI 需求/实现单一来源，编辑器 06 保留集成/架构并指向本仓。
+> **2026-12-19 编辑器 UI 合并（ED-52，用户决定）**：**编辑器 UI 库并入本仓库（应用 + 编辑器 UI 库）**；编辑器 UI 需求与专用控件见 `Man应用ui库\docs\editor-ui-requirements.md`（原编辑器 06 §3.5/§3.8；单一来源）；编辑器仓库只保留编辑器产品/工作台集成，不写 UI 库、不另立编辑器 UI 仓；三 UI 仓不变（app/system/embedded）；本地目录已改名为 `Man应用ui库`（原 `Man语言ui库`）；本清单/仓库为 UI 需求/实现单一来源，编辑器 06 保留集成/架构并指向本仓。
 >
 > **2026-12-19 用户决定（UI 库拆分；优先于本清单旧表述）**：本仓库/本清单 = **应用 + 编辑器 UI 库**（GitHub `H-ATK/Man-ui-application`，本地 `Man应用ui库`）；**系统 UI 库另开仓库：`H-ATK/Man-ui-pure-system`**（本地 `pure系统ui库`（已初始化）；系统 UI/桌面壳/合成器/U3/U4/Pure 系统 UI 等归系统 UI 仓库）；**嵌入式 UI 库另开仓库：`H-ATK/Man-ui-embedded`**（本地 `embedded系统ui库`，2026-12-19 建；嵌入式显示/HMI 归嵌入式 UI 仓库；应用/系统/嵌入式三仓不混用）。因此本清单只规划**应用 UI**（U0–U2 等，应用/编辑器用）；旧文中“Pure/系统与编辑器共用同一套 man-ui core”“系统 AI 消费 man-ui 发布包”“U3/U4 交接”等按拆分决定理解：**系统 UI 不再由本仓库承接**；共享边界待系统 UI 仓库建立后另定。
 > 权威顺序：本清单 + `Man应用ui库\AGENTS.md` + `Man语言开发\设计文档\17` 的 U 轨道；语言能力/缺口以 `Man语言开发\设计文档\01 §4.3 / 17 §3.2.16 / 22 GAP-01..27 / 23 章（并发）/ 24 章（平台契约）` 为准；Gate-L 的 **GL-08/GL-09/GL-10** 是 UI 库/编辑器/Pure 的共同前置。  
@@ -13,6 +13,8 @@
 > **动画/画布/启动动画边界（2026-12-14 新增）**：U1 提供**动画原语 + 2D Canvas 核心**；U3 合成器负责系统级动画（窗口/任务栏/切换）；**开机动画由 Pure 启动阶段负责**，UI 库只提供可复用的 `no_std` Canvas/DisplayList 核心，不实现 bootloader/开机流程。详见 §5.4.2–§5.4.3。  
 > **用户要求（2026-12-14）**：编辑器 UI 与 Pure 系统 UI **都必须用 Man 写**；Rust/TS 只能存在于一次性 prototype，**不得进入最终 UI 核心或发布包**。  
 > **开放与商业**（2026-12-14 澄清）：man-ui 全部开源（许可证与语言一致，最终 MIT）；**不圈钱、不做闭源收费墙/账号遥测锁定**；护城河来自 Man 语言根基 + 垂直整合 + 开源可自持，不来自封闭生态。Pure/编辑器面向实际使用，先自用、再让其他用户用，给市场多一个选择。
+
+> **Gate-E 内顺序与后置（2026-12-19 审查；不改变 Gate-E 定义/U0–U2 范围）**：**U0 → U1 → U2（含编辑器 E0 所需 P0 MU-REQ）→ E0**；E0 起跑线 = Gate-L + U0–U2 + P0 MU-REQ + GL-08（U2 host backend）；E1/E3/E5 所需 P1/P2 MU-REQ（05/13/14/21、19、22）在 Gate-E 内随阶段补齐；编辑器 UI 需求单一来源 `docs\editor-ui-requirements.md`。**U5 完整无障碍依赖 U3（系统侧、Gate-S 后），与 Gate-E E5 冲突：建议 Gate-E 只验 U2 最小 a11y，完整 U5 后置 Gate-E 后；待用户确认（06 §4.3/EOQ-06-05）**。U3/U4 归系统 UI 仓（Gate-S 后/P1–P4）；嵌入式 UI 归 `Man-ui-embedded`（Gate-E 后非阻塞）；**驱动/嵌入式/Pure 不属本仓；Gate-E 前不写实现**。
 
 ---
 
@@ -78,10 +80,10 @@
 |---|---|---|---|
 | **U0** | 契约、仓库骨架、API 草案、测试 harness、backend trait | **Gate-L**（Gate-L 前只读文档/写草案） | 评审通过，能编译空库/跑空 harness |
 | **U1** | 核心原语：几何、颜色、事件、焦点、布局、绘制列表、命中测试、headless backend；**core 无 OS/文件/线程依赖（Pure 可复用）** | U0 + L8 容器 + GL-04a（RAII 部分） | 一个 headless demo 能布局/命中/绘制命令 |
-| **U2** | 文本/字体/主题/输入法/剪贴板/拖放/基础控件 + Win/Linux host backend | U1 + **GL-08（24 章 host std/FFI/原生链接）** + 字体/IME 方案 | 编辑器 mock 壳能跑；IME/DPI/主题测试过 |
+| **U2** | 文本/字体/主题/输入法/剪贴板/拖放/基础控件 + Win/Linux host backend + **编辑器 E0 所需 P0 MU-REQ（Dock/Split/TabStrip/Tree/Table/CodeEditor/Menu/Dialog/Toast/Tooltip/Scrollbar/StatusBar/Theme/Icon/Text/IME/Clipboard/DnD/A11y 的 P0 项）** | U1 + **GL-08（24 章 host std/FFI/原生链接）** + 字体/IME 方案 | **编辑器 E0 起跑线（U0–U2 + P0 MU-REQ）**；IME/DPI/主题测试过；U2 不含 U5 完整无障碍 |
 | **U3** | 桌面壳：窗口/合成器集成（系统侧） | U2 + S4 | 系统窗口里能显示 man-ui 场景 |
 | **U4** | GPU/加速后端（系统侧） | U3 | 同一场景 CPU/GPU 结果一致 |
-| **U5** | 无障碍/商店增强 | U2 + U3 | 语义树、键盘导航、商店要求 |
+| **U5** | 无障碍/商店增强（**Gate-E 后**；完整 a11y 与 U3 依赖冲突待确认；Gate-E 仅 U2 最小 a11y） | U2 + U3（系统侧，Gate-S 后） | 语义树、键盘导航、商店要求；**不作为 Gate-E 前置**（待用户确认） |
 
 > U1/U2 是**本清单重点**；U3/U4 只定义交接契约，不在 UI 库仓库实现。
 
