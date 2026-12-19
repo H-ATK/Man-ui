@@ -1,5 +1,7 @@
 # Man-ui-application
 
+> **📢 2026-12-19 规划清单已入项目仓**：本仓规划在 `docs\Man应用ui库-开发规划清单.md`；编辑器 UI 需求在 `docs\editor-ui-requirements.md`；旧 Desktop 根路径、`workspace/design/ui` 镜像已失效。完整迁移表见 `Man语言开发\AGENTS.md` 顶部公告。
+
 Man 语言的独立**应用 + 编辑器 UI 库**（U1/U2；原名 `Man-ui` / 原本地目录 `Man语言ui库`；现本地目录 `Man应用ui库`）。
 
 ## 定位
@@ -14,11 +16,11 @@ Man 语言的独立**应用 + 编辑器 UI 库**（U1/U2；原名 `Man-ui` / 原
 
 ## 开工先读
 
-1. `C:\Users\20823\Desktop\Man应用ui库-开发规划清单.md`（应用 + 编辑器 UI；系统 UI 另仓规划为准）
+1. `C:\Users\20823\Desktop\Man应用ui库\docs\Man应用ui库-开发规划清单.md`（应用 + 编辑器 UI；系统 UI 另仓规划为准）
 2. `docs/editor-ui-requirements.md`（编辑器 UI 需求/专用控件；合并后单一来源）
 3. 本仓库 `AGENTS.md`
-4. `C:\Users\20823\Desktop\Man语言设计文档\17-路线图、里程碑与验收.md` 的 U 轨道
-5. `C:\Users\20823\Desktop\Pure系统设计文档\系统设计路径.md` 的 UI/系统边界
+4. `C:\Users\20823\Desktop\Man语言开发\设计文档\17-路线图、里程碑与验收.md` 的 U 轨道
+5. `C:\Users\20823\Desktop\Pure系统开发\设计文档\系统设计路径.md` 的 UI/系统边界
 
 ## 当前状态
 

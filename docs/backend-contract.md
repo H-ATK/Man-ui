@@ -1,7 +1,7 @@
 # Man-ui-application backend 契约（U0 草案）
 
 > 状态：U0 草案，2026-12-13；2026-12-19 编辑器 UI 合并入本仓（ED-52）：本契约对**应用 + 编辑器 UI 库**生效；编辑器 UI 需求/专用控件见 `editor-ui-requirements.md`；`man-ui`/`Man应用ui库` 指本仓 `Man-ui-application`。  
-> 对应清单：`C:\Users\20823\Desktop\Man应用ui库-开发规划清单.md` §4.1、§5.4.1、§6.1。  
+> 对应清单：`C:\Users\20823\Desktop\Man应用ui库\docs\Man应用ui库-开发规划清单.md` §4.1、§5.4.1、§6.1。  
 > 本文只定义**契约与不变量**；接口名可以在实现时调整，语义不能丢。
 
 ---
@@ -152,6 +152,6 @@ clipboard_get/set
 
 ## 8. 与编辑器文档的关系
 
-- 编辑器侧 UI 需求：`Man编辑器设计文档\06-UI框架与man-ui集成.md` §3.5。
+- 编辑器侧 UI 需求：`Man编辑器开发\设计文档\06-UI框架与man-ui集成.md` §3.5。
 - `MU-REQ` 流程：见 UI 规划清单 §13。
 - 本文是 U0 交付；U1 实现伤害区，U2 实现 IME/字体/backend 验收。
