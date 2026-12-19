@@ -5,7 +5,7 @@ Man 语言的独立**应用开发 UI 库**（U1/U2；原名 `Man-ui` / 本地目
 ## 定位
 
 - 本仓库 = **应用开发用 UI 库**；GitHub `H-ATK/Man-ui-application`；本地 `C:\Users\20823\Desktop\Man语言ui库`；
-- **系统 UI 库另仓：`H-ATK/Man-ui-system`**（系统 UI / 桌面壳 / 合成器 / U3/U4 等不在本仓库；本地预留目录 `C:\Users\20823\Desktop\pure系统ui库`，待初始化）；
+- **系统 UI 库另仓：`H-ATK/Man-ui-pure-system`**（系统 UI / 桌面壳 / 合成器 / U3/U4 等不在本仓库；本地预留目录 `C:\Users\20823\Desktop\pure系统ui库`，待初始化）；
 - 应用、编辑器、语言仓库都**只依赖发布包**，不复制源码、不用路径依赖；
 - 先跑 host backend（Windows/Linux），不等待系统合成器；
 - 最终核心用 Man 写，Rust 只允许 `prototype/` 或平台薄 shim；
@@ -25,4 +25,4 @@ Man 语言的独立**应用开发 UI 库**（U1/U2；原名 `Man-ui` / 本地目
 - U0（契约/骨架/测试 harness）是下一步；
 - U0 契约草案：`docs/backend-contract.md`（帧生命周期、伤害区、IME/字体、backend trait）。
 - U1 要等语言 L8 的 `String`/`Vec`/`Result`/`?`/切片可用；
-- U3/U4（系统 UI/桌面壳/合成器）归**系统 UI 仓库 `Man-ui-system`**，不在本仓库。
+- U3/U4（系统 UI/桌面壳/合成器）归**系统 UI 仓库 `Man-ui-pure-system`**，不在本仓库。
