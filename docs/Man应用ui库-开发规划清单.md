@@ -14,7 +14,7 @@
 > **用户要求（2026-12-14）**：编辑器 UI 与 Pure 系统 UI **都必须用 Man 写**；Rust/TS 只能存在于一次性 prototype，**不得进入最终 UI 核心或发布包**。  
 > **开放与商业**（2026-12-14 澄清）：man-ui 全部开源（许可证与语言一致，最终 MIT）；**不圈钱、不做闭源收费墙/账号遥测锁定**；护城河来自 Man 语言根基 + 垂直整合 + 开源可自持，不来自封闭生态。Pure/编辑器面向实际使用，先自用、再让其他用户用，给市场多一个选择。
 
-> **Gate-E 内顺序与后置（2026-12-19 审查；不改变 Gate-E 定义/U0–U2 范围）**：**U0 → U1 → U2（含编辑器 E0 所需 P0 MU-REQ）→ E0**；E0 起跑线 = Gate-L + U0–U2 + P0 MU-REQ + GL-08（U2 host backend）；E1/E3/E5 所需 P1/P2 MU-REQ（05/13/14/21、19、22）在 Gate-E 内随阶段补齐；编辑器 UI 需求单一来源 `docs\editor-ui-requirements.md`。**U5 完整无障碍依赖 U3（系统侧、Gate-S 后），与 Gate-E E5 冲突：建议 Gate-E 只验 U2 最小 a11y，完整 U5 后置 Gate-E 后；待用户确认（06 §4.3/EOQ-06-05）**。U3/U4 归系统 UI 仓（Gate-S 后/P1–P4）；嵌入式 UI 归 `Man-ui-embedded`（Gate-E 后非阻塞）；**驱动/嵌入式/Pure 不属本仓；Gate-E 前不写实现**。
+> **Gate-E 内顺序与后置（2026-12-19 审查；不改变 Gate-E 定义/U0–U2 范围）**：**U0 → U1 → U2（含编辑器 E0 所需 P0 MU-REQ）→ E0**；E0 起跑线 = Gate-L + U0–U2 + P0 MU-REQ + GL-08（U2 host backend）；E1/E3/E5 所需 P1/P2 MU-REQ（05/13/14/21、19、22）在 Gate-E 内随阶段补齐；编辑器 UI 需求单一来源 `docs\editor-ui-requirements.md`。**U5 完整无障碍依赖 U3（系统侧、Gate-S 后），与 Gate-E E5 冲突：建议 Gate-E 只验 U2 最小 a11y，完整 U5 后置 Gate-E 后；待用户确认（06 §4.3/EOQ-06-05）**。U3/U4 归系统 UI 仓（Gate-S 后/P1–P4）；嵌入式 UI 归 `Man-ui-embedded`（Gate-E 后非阻塞）；**驱动/嵌入式/Pure 不属本仓；本仓实现属 Gate-E 内（Gate-L 前只文档）；Gate-E 前不写驱动/嵌入式/Pure**。
 
 ---
 
