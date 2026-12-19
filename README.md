@@ -22,7 +22,7 @@ Man 语言的独立**应用 + 编辑器 UI 库**（U1/U2；原名 `Man-ui` / 本
 
 ## 当前状态
 
-- 仓库只有 `AGENTS.md` / `README.md` / 环境脚本；
+- 仓库只有 `AGENTS.md` / `README.md` / `docs/`（backend 契约、编辑器 UI 需求）/ 环境脚本；无实现源码；
 - U1/U2 源码尚未开始；编辑器 UI 库（Dock/Split/TabStrip/Tree/Table/CodeEditor/Menu/Dialog/Toast/Scrollbar/StatusBar/Theme/IME/DnD/A11y 等）与本仓合并，统一由本仓实现/发布；
 - U0（契约/骨架/测试 harness）是下一步；
 - U0 契约草案：`docs/backend-contract.md`（帧生命周期、伤害区、IME/字体、backend trait）。
