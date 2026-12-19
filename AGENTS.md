@@ -1,10 +1,10 @@
-# AGENTS.md — Man 语言 UI 库（man-ui）
+# AGENTS.md — Man-ui-application（应用开发 UI 库）
 
-> 你在这个目录里只写 **Man 语言 UI 库源码**：`C:\Users\20823\Desktop\Man语言ui库`（仓库名 `man-ui`，实现 U1/U2）。
+> 你在这个目录里只写 **Man 语言应用开发 UI 库源码**：`C:\Users\20823\Desktop\Man语言ui库`（GitHub `H-ATK/Man-ui-application`，实现 U1/U2；应用/编辑器用）。**系统 UI 库另开仓库，不在本仓库**。
 > 设计依据：`C:\Users\20823\Desktop\Man语言设计文档\`（语言/标准库契约）+ `C:\Users\20823\Desktop\Pure系统设计文档\系统设计路径.md`（U 轨道与边界）+ 本仓库自己的设计文档（后续建立）。
-> **UI 库已从系统仓库 `Pure系统开发\ui\` 独立出来**：本目录是第四产品仓库；系统/编辑器只依赖发布物，**不得把本仓库源码复制/链接进任何产品**。
+> **应用 UI 库已从系统仓库 `Pure系统开发\ui\` 独立出来**：本目录是应用 UI 库仓库；**系统 UI 库另仓（系统 UI/桌面壳/合成器/U3/U4 不放进本仓库）**；系统/编辑器/应用只依赖对应发布物，**不得把本仓库源码复制/链接进任何产品**。
 >
-> **开工第一件事**：读 `C:\Users\20823\Desktop\Man语言ui库-开发规划清单.md`（U0–U5、MVP 控件、测试/性能/发布/协作流程）；按清单顺序做，不跳步。
+> **开工第一件事**：读 `C:\Users\20823\Desktop\Man语言ui库-开发规划清单.md`（**应用 UI** 的 U0–U2、MVP 控件、测试/性能/发布/协作流程；系统 UI 部分以另仓规划为准）；按清单顺序做，不跳步。
 >
 > **顺序（D72 严格串行）**：语言 Gate-L（1.0+L8+L9+L9.5）通过后才开 U0；U1 用 Gate-L 内的 `String`/`Vec`/`Result`/`?`/切片；U2 再进控件/文本/host backend。语言未过 Gate-L 前只读文档、不写代码。
 
@@ -34,7 +34,7 @@
 
 ## 🌐 GitHub 同步（开发期强制，2026-12-12）
 
-- **仓库**：`https://github.com/H-ATK/Man-ui.git`（SHA-256 对象格式；不要用 SHA-1 重新 init）。
+- **仓库**：`https://github.com/H-ATK/Man-ui-application.git`（应用开发 UI 库；SHA-256 对象格式；不要用 SHA-1 重新 init）。
 - **本机网络**：`github.com:443` 被网络阻断，`origin` 已改为 SSH 别名 `gh-man-ui`（`ssh.github.com:443` + deploy key）；**不要改回 HTTPS**。
 - 改完源码后运行：`powershell -NoProfile -ExecutionPolicy Bypass -File scripts\github-sync.ps1 -Message "..."`；只推 `main`。
 - **只提交**：项目源码（文本）。
@@ -63,16 +63,16 @@
 2. **源码边界**：只改本目录。不要写 `Man语言开发/`、`Man编辑器开发/`、`Pure系统开发/`、`Man编辑器设计文档/`、`Man语言设计文档/`。
 3. **跨平台**：Windows x86_64/arm64、Linux x86_64/aarch64（macOS 不做）；平台差异集中在 `backend/`（host backend），控件/布局/主题跨平台一致。
 4. **UI 库不绑定编译器**：不 import 编译器 crate、不读 AST；需要语言智能时由调用方（编辑器）通过 LSP/CLI 提供。
-5. **只依赖发布物**：依赖 `lanc` 工具链与 Man 标准库（版本 pin）；系统/编辑器通过 `man-ui` 发布包（semver）使用本库。
+5. **只依赖发布物**：依赖 `lanc` 工具链与 Man 标准库（版本 pin）；应用/编辑器通过本仓库发布包（semver）使用应用 UI 库；**系统 UI 使用系统 UI 仓库的发布包，不依赖本仓库**。
 6. **不复制源码**：不用 submodule/junction/`../` 路径依赖另一个产品。
 7. **缺能力就停**：Man 缺 String/Vec/Result/?/dyn/闭包等（L8/L9）时，登记到语言路径（`Man语言设计文档/19` 章 OQ），不要换语言绕过。
 
-## 职责范围（U1/U2）
+## 职责范围（应用 UI 库 U1/U2）
 
-- 控件、布局、主题、文本渲染、输入/键盘/IME、剪贴板、拖放、DPI 缩放、字体回退、无障碍语义注入点。
-- host backend：窗口/输入/渲染/DPI/fontconfig 等 OS 集成；Windows 与 Linux 两套实现。
-- 不负责：编辑器功能（项目/索引/LSP 客户端）、系统合成器（U0/U3/U4）、构建工具链。
-- 对外接口：稳定 `man-ui` 包 API + 平台 backend 抽象；semver 版本化，破坏性变更需主版本。
+- **本仓库只负责应用开发 UI 库**：控件、布局、主题、文本渲染、输入/键盘/IME、剪贴板、拖放、DPI 缩放、字体回退、无障碍语义注入点。
+- host backend：应用 UI 的窗口/输入/渲染/DPI/fontconfig 等 OS 集成；Windows 与 Linux 两套实现。
+- 不负责：编辑器功能（项目/索引/LSP 客户端）、**系统 UI/桌面壳/合成器（U0/U3/U4 的系统部分，另开仓库）**、构建工具链。
+- 对外接口：稳定本库发布包 API + 平台 backend 抽象；semver 版本化，破坏性变更需主版本。
 
 ## 开工前
 
@@ -90,5 +90,5 @@ Get-Location
 - 哪些文件是 Man；
 - 哪些是 `prototype/` / platform shim 例外；
 - 依赖的 `lanc` 版本；
-- 系统/编辑器如何消费（发布包 semver）；
+- 应用/编辑器如何消费（发布包 semver）；系统 UI 另仓，不在本仓库交付；
 - U1/U2 验收证据（跨平台、输入法/DPI、控件截图）。
