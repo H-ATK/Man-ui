@@ -1,10 +1,10 @@
 # 编辑器 UI 需求（合并入 Man-ui-application）
 
-> 仓库：`Man-ui-application`（本地 `Man语言ui库`）；2026-12-19 用户决定：**编辑器 UI 库合并入应用开发 UI 库**（ED-52）。
+> 仓库：`Man-ui-application`（本地 `Man应用ui库`）；2026-12-19 用户决定：**编辑器 UI 库合并入应用开发 UI 库**（ED-52）。
 > 本文是**编辑器 UI 需求/编辑器专用控件的单一来源**，取自 `Man编辑器设计文档/06-UI框架与man-ui集成.md` §3.5、§3.8（2026-12-19 迁移/合并）；编辑器 06 保留编辑器侧架构/集成/交互说明并指向本文。
 > 范围：应用 **+ 编辑器** UI 库；实现属 `Man-ui-application`；编辑器仓库只保留编辑器产品/工作台集成，不写 UI 库、不另立编辑器 UI 仓；系统 UI=`Man-ui-pure-system`、嵌入式 UI=`Man-ui-embedded` 不受影响。
 > 状态：设计/需求，未实现；Gate-L 未过，按 D72 不写代码；本文件不是实现/ABI 冻结承诺。
-> 文中 `man-ui`/`Man语言ui库` 均指本仓 `Man-ui-application`；U1/U2 为应用 UI 库阶段；U3/U4 属系统 UI 另仓，不在本文件。
+> 文中 `man-ui`/`Man应用ui库` 均指本仓 `Man-ui-application`；U1/U2 为应用 UI 库阶段；U3/U4 属系统 UI 另仓，不在本文件。
 
 ---
 
@@ -13,7 +13,7 @@
 - 编辑器 UI 需求、编辑器专用控件/工作台组件归本仓（UI 库 AI 实现、测试、发布）；编辑器 AI 消费发布包，不再另立编辑器 UI 库；
 - 本文件是编辑器 UI 需求的规范来源；编辑器 06 的相同表格属于集成上下文/历史快照，若冲突以本仓 + 应用 UI 规划清单为准；
 - 三 UI 仓：应用 UI（app+editor，本仓）、系统 UI（`Man-ui-pure-system`）、嵌入式 UI（`Man-ui-embedded`）；不复制、不混用；
-- 本地目录保留 `Man语言ui库`（中文名）；GitHub `Man-ui-application`；不另建 `Man-editor-ui`/`Man-ui-editor` 仓；
+- 本地目录保留 `Man应用ui库`（中文名）；GitHub `Man-ui-application`；不另建 `Man-editor-ui`/`Man-ui-editor` 仓；
 - 编辑器 UI 需求/验收仍受 D72 与 Gate-L 约束；实现随 U1/U2 与编辑器 E0–E5 推进。
 
 ---
@@ -168,6 +168,6 @@
 3. 编辑器 UI 代码/测试/发布包在本仓；编辑器仓库只保留编辑器产品/工作台集成（布局/命令/功能/LSP/DAP 等）与对应用 UI 发布包的消费；
 4. 任何“编辑器专属”与“通用应用”的组件边界如出现冲突：先保通用 API 的可复用性，编辑器专用能力以组合/上层封装实现；禁止复制源码进编辑器仓；
 5. 系统 UI、嵌入式 UI 不消费本文；编辑器的 UI 需求不得进 `Man-ui-pure-system`/`Man-ui-embedded`；
-6. 本地 `Man语言ui库` 项目即本仓工作副本；GitHub `Man-ui-application`；不同步/不另建第二个编辑器 UI 项目。
+6. 本地 `Man应用ui库` 项目即本仓工作副本；GitHub `Man-ui-application`；不同步/不另建第二个编辑器 UI 项目。
 
 > 迁移/合并记录：2026-12-19 ED-52；原编辑器 06 §3.5/§3.8 需求合并至本仓；编辑器 06 保留集成/架构并引用本仓。未改变 D72，不构成实现承诺。

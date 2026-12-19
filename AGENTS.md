@@ -1,10 +1,10 @@
 # AGENTS.md — Man-ui-application（应用 + 编辑器 UI 库）
 
-> 你在这个目录里只写 **Man 语言应用 + 编辑器 UI 库源码**：`C:\Users\20823\Desktop\Man语言ui库`（GitHub `H-ATK/Man-ui-application`，实现 U1/U2；应用/编辑器用）。**编辑器 UI 库已合并入本仓（2026-12-19，ED-52）**：编辑器 UI 需求/专用控件见 `docs/editor-ui-requirements.md`；编辑器仓库只保留编辑器产品/工作台集成，不写 UI 库、不另立编辑器 UI 仓。**系统 UI 库另仓：`H-ATK/Man-ui-pure-system`；嵌入式 UI 库另仓：`H-ATK/Man-ui-embedded`（本地 `embedded系统ui库`）——均不在本仓库**。本仓库=应用+编辑器 UI。
+> 你在这个目录里只写 **Man 语言应用 + 编辑器 UI 库源码**：`C:\Users\20823\Desktop\Man应用ui库`（GitHub `H-ATK/Man-ui-application`，实现 U1/U2；应用/编辑器用）。**编辑器 UI 库已合并入本仓（2026-12-19，ED-52）**：编辑器 UI 需求/专用控件见 `docs/editor-ui-requirements.md`；编辑器仓库只保留编辑器产品/工作台集成，不写 UI 库、不另立编辑器 UI 仓。**系统 UI 库另仓：`H-ATK/Man-ui-pure-system`；嵌入式 UI 库另仓：`H-ATK/Man-ui-embedded`（本地 `embedded系统ui库`）——均不在本仓库**。本仓库=应用+编辑器 UI。
 > 设计依据：`C:\Users\20823\Desktop\Man语言设计文档\`（语言/标准库契约）+ `C:\Users\20823\Desktop\Pure系统设计文档\系统设计路径.md`（U 轨道与边界）+ 本仓库自己的设计文档；**编辑器 UI：`docs/editor-ui-requirements.md`（合并后单一来源）+ `Man编辑器设计文档/06`（集成/架构上下文）**。
 > **应用 UI 库已从系统仓库 `Pure系统开发\ui\` 独立出来**：本目录是**应用 + 编辑器 UI 库**仓库；**系统 UI 库另仓 `Man-ui-pure-system`（系统 UI/桌面壳/合成器/U3/U4 不放进本仓库）；嵌入式 UI 库另仓 `Man-ui-embedded`（嵌入式显示/HMI 不放进本仓库）**；系统/编辑器/应用只依赖对应发布物，**不得把本仓库源码复制/链接进任何产品**。
 >
-> **开工第一件事**：读 `C:\Users\20823\Desktop\Man语言ui库-开发规划清单.md`（**应用 + 编辑器 UI** 的 U0–U2、MVP 控件、编辑器 UI 需求、测试/性能/发布/协作流程；系统 UI 部分以另仓规划为准）与 `docs/editor-ui-requirements.md`；按清单顺序做，不跳步。
+> **开工第一件事**：读 `C:\Users\20823\Desktop\Man应用ui库-开发规划清单.md`（**应用 + 编辑器 UI** 的 U0–U2、MVP 控件、编辑器 UI 需求、测试/性能/发布/协作流程；系统 UI 部分以另仓规划为准）与 `docs/editor-ui-requirements.md`；按清单顺序做，不跳步。
 >
 > **顺序（D72 严格串行）**：语言 Gate-L（1.0+L8+L9+L9.5）通过后才开 U0；U1 用 Gate-L 内的 `String`/`Vec`/`Result`/`?`/切片；U2 再进控件/文本/host backend。语言未过 Gate-L 前只读文档、不写代码。
 
@@ -78,7 +78,7 @@
 
 ```powershell
 Get-Location
-# 必须是 C:\Users\20823\Desktop\Man语言ui库
+# 必须是 C:\Users\20823\Desktop\Man应用ui库
 ```
 
 - 读 `Man语言设计文档\README.md` 与 13 章（运行时/标准库）、17 章（U1/U2 时序）；

@@ -1,10 +1,10 @@
 # Man-ui-application
 
-Man 语言的独立**应用 + 编辑器 UI 库**（U1/U2；原名 `Man-ui` / 本地目录 `Man语言ui库`）。
+Man 语言的独立**应用 + 编辑器 UI 库**（U1/U2；原名 `Man-ui` / 原本地目录 `Man语言ui库`；现本地目录 `Man应用ui库`）。
 
 ## 定位
 
-- 本仓库 = **应用 + 编辑器 UI 库**；GitHub `H-ATK/Man-ui-application`；本地 `C:\Users\20823\Desktop\Man语言ui库`；
+- 本仓库 = **应用 + 编辑器 UI 库**；GitHub `H-ATK/Man-ui-application`；本地 `C:\Users\20823\Desktop\Man应用ui库`；
 - **2026-12-19 编辑器 UI 库合并入本仓（ED-52）**：编辑器 UI 需求/专用控件见 `docs/editor-ui-requirements.md`（原编辑器 06 §3.5/§3.8 的单一来源）；编辑器仓库只保留编辑器产品/工作台集成，不写 UI 库、不另立编辑器 UI 仓；
 - **系统 UI 库另仓：`H-ATK/Man-ui-pure-system`**（系统 UI / 桌面壳 / 合成器 / U3/U4 等不在本仓库；本地 `C:\Users\20823\Desktop\pure系统ui库`（已初始化））；**嵌入式 UI 库另仓：`H-ATK/Man-ui-embedded`**（本地 `C:\Users\20823\Desktop\embedded系统ui库`，2026-12-19 建）；
 - 应用、编辑器、语言仓库都**只依赖发布包**，不复制源码、不用路径依赖；
@@ -14,7 +14,7 @@ Man 语言的独立**应用 + 编辑器 UI 库**（U1/U2；原名 `Man-ui` / 本
 
 ## 开工先读
 
-1. `C:\Users\20823\Desktop\Man语言ui库-开发规划清单.md`（应用 + 编辑器 UI；系统 UI 另仓规划为准）
+1. `C:\Users\20823\Desktop\Man应用ui库-开发规划清单.md`（应用 + 编辑器 UI；系统 UI 另仓规划为准）
 2. `docs/editor-ui-requirements.md`（编辑器 UI 需求/专用控件；合并后单一来源）
 3. 本仓库 `AGENTS.md`
 4. `C:\Users\20823\Desktop\Man语言设计文档\17-路线图、里程碑与验收.md` 的 U 轨道
